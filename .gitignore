@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.onnx
+*.pt
+dist/vendor/*.js
+dist/vendor/*.mjs
+dist/vendor/*.wasm
+dist/downloads/*.zip
