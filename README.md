@@ -5,10 +5,24 @@
 A browser-based resource-sorting demo. Try the sample, review uncertain detections,
 and explore routing rules, storage bins, and activity.
 
-The sample works immediately. To recognize your own images, open **Model setup**
-and supply a compatible trained YOLOv8/YOLO11 ONNX detector with its class labels.
-No trained model is bundled. Sample detections are illustrative and do not add to
-inventory.
+The sample works immediately and does not add to inventory. For your own objects,
+choose **Use live camera → Allow camera → Start live recognition**. The first use
+loads the roughly 11 MB MIRA YOLO model automatically. Its five classes are glass,
+metal, paper, plastic, and trash. Trash needs a routing rule or manual destination;
+cardboard and electronics are not separate classes in this model.
+
+Choose a camera or use **Flip camera** on a phone, then Start again. Select **Pause & review**
+to keep one result and check its destinations before confirming. Live results never
+change inventory. **Stop camera**, leaving the station, or hiding the page releases
+the camera. Hold the camera steady; results update as each frame finishes.
+
+For a photo, choose **Model setup → Load MIRA model**, then upload your image at the
+sorting station. You can also supply your own compatible YOLOv8/YOLO11 ONNX model.
+Test recognition on your objects and inspect uncertain results.
+
+Phone cameras require the HTTPS website. Computer cameras also work on localhost.
+Allow camera access in your browser; microphone access is not requested. Each device
+uses its own camera, not a remote phone-to-computer feed.
 
 Images and browser models are processed on your device. Inventory and activity
 stay in that browser; they are not shared between visitors. If you choose an
@@ -29,5 +43,10 @@ Open the address printed by the server.
 This repository contains the website and its build inputs. Runtime dependencies
 are restored during deployment, and their license notices are included under
 `dist/vendor/`. The optional YOLO starter is built from `yolo-starter/`.
+The MIRA weights are not committed: the app downloads the pinned model from
+[Jeremy341/MIRA-AI](https://huggingface.co/Jeremy341/MIRA-AI) and verifies its byte count
+and SHA-256 before use. Model-card and embedded license metadata differ (MIT where
+applicable versus AGPL-3.0); retain the publisher's terms when reusing the model.
+For an ignored local copy, run `python3 scripts/install_model.py` before previewing.
 
 SortFlow records routing decisions. It does not control sorting machinery.
