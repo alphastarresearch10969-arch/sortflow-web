@@ -1,0 +1,11 @@
+{
+  "name": "mira_exp019.onnx",
+  "title": "MIRA waste detector",
+  "size": 640,
+  "labels": ["glass", "metal", "paper", "plastic", "trash"],
+  "bytes": 10607296,
+  "sha256": "7a91f59a996f8566bb1415c9ee95d760cea4fb9abdf36f7be130df84a0de1356",
+  "url": "https://huggingface.co/Jeremy341/MIRA-AI/resolve/77320d9f5f0b2bfe42ad8ef9b469052c023fd175/mira_exp019.onnx",
+  "source": "https://huggingface.co/Jeremy341/MIRA-AI",
+  "licenseNote": "The publisher model card states MIT where applicable; embedded ONNX metadata states AGPL-3.0. Weights are fetched unchanged from the publisher, not committed to this repository."
+}
