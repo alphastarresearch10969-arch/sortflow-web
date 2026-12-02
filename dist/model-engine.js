@@ -50,10 +50,13 @@ export function validateModelOutput(output, labels, size) {
   for (let i = 0; i < output.data.length; i++) {
     const channel = channelFirst ? Math.floor(i / count) : i % channels;
     const value = output.data[i];
-    if (!Number.isFinite(value) || (channel >= 4 && (value < 0 || value > 1)) ||
+    if (!Number.isFinite(value) || (channel >= 4 && (value < -1e-6 || value > 1 + 1e-6)) ||
         ((channel === 2 || channel === 3) && value < 0)) {
       throw new Error('The model returned invalid coordinates or class scores. Check the export and weights.');
     }
+    // WASM sigmoid kernels can round slightly outside [0,1] (MIRA: -5.96e-8).
+    // Normalize only floating-point noise; keep rejecting genuinely invalid scores.
+    if (channel >= 4 && (value < 0 || value > 1)) output.data[i] = Math.min(1, Math.max(0, value));
   }
   return output;
 }

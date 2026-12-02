@@ -157,3 +157,24 @@ textarea:focus-visible, summary:focus-visible, .search input:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto!important; animation: none!important; transition: none!important; }
 }
+/* Camera preview stays mounted while only result text and boxes update. */
+.head-actions { flex-wrap: wrap; }
+.starter-card { padding: 20px; margin-bottom: 28px; border: 1px solid #d7e1cf; border-radius: 9px; background: #f4f8ef; }
+.starter-card p { margin: 10px 0 14px; font-size: 16px; }
+.starter-card small { display: block; margin-top: 12px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.live-grid { display: grid; grid-template-columns: minmax(0,1.8fr) minmax(280px,1fr); align-items: start; gap: 24px; }
+.camera-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 18px 0; }
+.camera-controls select { min-width: 0; flex: 1; max-width: 100%; padding: 10px; min-height: 44px; border: 1px solid var(--line); border-radius: 6px; background: white; }
+.camera-controls label { font-size: 14px; font-weight: 600; }
+.live-scene video { width: 100%; height: auto; max-height: none; display: block; }
+#live-overlay { position: absolute; inset: 0; pointer-events: none; }
+.live-box .bbox-label { bottom: auto; top: 0; left: 0; white-space: normal; }
+.live-actions { display: flex; flex-wrap: wrap; gap: 10px; padding: 18px; }
+.live-help { padding: 0 18px 18px; color: var(--muted); font-size: 14px; }
+#live-status { font-size: 14px; color: #365338; }
+.live-list { margin: 0; padding: 0; list-style: none; }
+.live-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.live-list span,.live-empty { color: var(--muted); font-size: 14px; }
+#live-speed { margin-top: 16px; }
+@media(max-width:1100px) { .live-grid { grid-template-columns: 1fr; } }
+@media(max-width:680px) { .live-actions .btn { width: 100%; } .camera-controls select { flex-basis: 70%; } .starter-card { padding: 16px; } .head-actions .btn { white-space: normal; } }
