@@ -1,0 +1,12 @@
+# Change path to the absolute path of your annotated dataset.
+path: /absolute/path/to/resource_dataset
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: plastic
+  1: metal
+  2: paper
+  3: cardboard
+  4: glass
+  5: e_waste
