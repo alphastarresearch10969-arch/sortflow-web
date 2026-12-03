@@ -6,7 +6,7 @@ A browser-based resource-sorting demo. Try the sample, review uncertain detectio
 and explore routing rules, storage bins, and activity.
 
 The sample works immediately and does not add to inventory. For your own objects,
-choose **Use live camera → Allow camera → Start live recognition**. The first use
+choose **Camera → Allow camera → Start recognition**. The first use
 loads the roughly 11 MB MIRA YOLO model automatically. Its five classes are glass,
 metal, paper, plastic, and trash. Trash needs a routing rule or manual destination;
 cardboard and electronics are not separate classes in this model.
@@ -16,8 +16,15 @@ to keep one result and check its destinations before confirming. Live results ne
 change inventory. **Stop camera**, leaving the station, or hiding the page releases
 the camera. Hold the camera steady; results update as each frame finishes.
 
-For a photo, choose **Model setup → Load MIRA model**, then upload your image at the
-sorting station. You can also supply your own compatible YOLOv8/YOLO11 ONNX model.
+For a photo, choose **Photo**, select an image, then choose **Scan photo**. The
+detector loads automatically on first use. Model settings are hidden on the public
+website; custom models and API connections remain available in the local developer
+app. Existing public API preferences are ignored so photos stay on the device.
+
+The opening scene is an AI-generated practice image with illustrative results.
+Switch between Objects and Illustration to explore the review flow. Neither sample
+is a recognition benchmark. Plus Jakarta Sans is self-hosted under the SIL Open
+Font License; its license is included in `dist/assets/FONT-LICENSE.txt`.
 Test recognition on your objects and inspect uncertain results.
 
 Phone cameras require the HTTPS website. Computer cameras also work on localhost.
@@ -25,9 +32,8 @@ Allow camera access in your browser; microphone access is not requested. Each de
 uses its own camera, not a remote phone-to-computer feed.
 
 Images and browser models are processed on your device. Inventory and activity
-stay in that browser; they are not shared between visitors. If you choose an
-external inference API, images are sent to the endpoint you configure. A hosted
-website requires an HTTPS API with this site's origin allowed.
+stay in that browser; they are not shared between visitors. The public website uses
+on-device inference. Custom model and API setup belongs to the private developer app.
 
 ## Publishing
 
