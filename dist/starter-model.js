@@ -15,14 +15,14 @@ export async function loadStarterRecord(pageUrl, {fetchImpl = fetch, subtle = cr
     }
     let response = await fetchImpl(new URL('./models/' + spec.name, pageUrl).href, options);
     if (response.status === 404) response = await fetchImpl(spec.url, options);
-    if (!response.ok) throw new Error('The MIRA model could not be downloaded. Check your connection or load an ONNX file in Model setup.');
+    if (!response.ok) throw new Error('The MIRA model could not be downloaded. Check your connection and try again.');
     const length = Number(response.headers?.get?.('content-length'));
     if (length && length !== spec.bytes) throw new Error('The starter model download has an unexpected size.');
     const data = new Uint8Array(await response.arrayBuffer());
     if (data.byteLength !== spec.bytes) throw new Error('The starter model download is incomplete. Please retry.');
     const digest = new Uint8Array(await subtle.digest('SHA-256', data));
     const hash = [...digest].map(n => n.toString(16).padStart(2, '0')).join('');
-    if (hash !== spec.sha256) throw new Error('The starter model failed its integrity check. Please retry or use your own ONNX file.');
+    if (hash !== spec.sha256) throw new Error('The starter model failed its integrity check. Please retry the download.');
     return {name: spec.name, data, labels: spec.labels, size: spec.size};
   } catch (error) {
     if (controller.signal.aborted) throw new Error('The model download timed out. Check your connection and retry.');
